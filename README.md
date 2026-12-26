@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  <img src="https://github.com/Vishnutejk98/langanim/blob/main/docs/assets/langanim-demo-1.gif?raw=true" alt="LangAnim Demo" width="800" />
+  <img src="https://github.com/Vishnutejk98/langanim/blob/main/docs/assets/langanim-demo-v1.gif.gif?raw=true" alt="LangAnim Demo" width="800" />
 </p>
 
 </div>
