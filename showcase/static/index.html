@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LangAnim — Watch your LangGraph think.</title>
+  <meta name="description" content="LangAnim is a Python SDK that turns any LangGraph into beautifully animated agent characters. Auto-maps your graph, traces real runs, and auto-explores every node, branch and loop." />
+  <meta name="theme-color" content="#070910" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070a11'/%3E%3Ccircle cx='10.5' cy='16' r='4.6' fill='%23FF8A5B'/%3E%3Ccircle cx='21.5' cy='16' r='4.6' fill='%2345E0C1'/%3E%3Ccircle cx='10.5' cy='15.2' r='1.3' fill='%23070a11'/%3E%3Ccircle cx='21.5' cy='15.2' r='1.3' fill='%23070a11'/%3E%3C/svg%3E" />
+  <link rel="preload" href="/sdk/fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/sdk/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/sdk/langanim-stage.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#playground">Skip to the playground</a>
+
+  <!-- ============================================================== NAV -->
+  <header class="nav" id="top">
+    <div class="nav-inner container">
+      <a class="brand" href="#top" aria-label="LangAnim home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="10" cy="16" r="5.2" fill="#FF8A5B"/>
+            <circle cx="22" cy="16" r="5.2" fill="#45E0C1"/>
+            <circle cx="10" cy="15" r="1.5" fill="#0a0e17"/>
+            <circle cx="22" cy="15" r="1.5" fill="#0a0e17"/>
+            <path d="M12.6 16h6.8" stroke="#FFD166" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1.6 2.4"/>
+          </svg>
+        </span>
+        <span class="brand-name">LangAnim</span>
+        <span class="brand-version">v0.1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#playground">Playground</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#reference">SDK reference</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-install" type="button" data-copy="pip install langanim" aria-label="Copy pip install langanim">
+          <span class="nav-install-prompt">$</span>
+          <span class="nav-install-text">pip install langanim</span>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm nav-try" href="#playground">Try it live</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================ HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal"><span class="pulse-dot"></span> Python SDK for LangGraph agents</p>
+            <h1 class="hero-title reveal" id="hero-title">
+              <span class="line">Watch your</span>
+              <span class="line">LangGraph</span>
+              <span class="line"><span class="grad">think.</span><span class="caret" aria-hidden="true"></span></span>
+            </h1>
+          </div>
+          <div class="hero-aside reveal">
+            <p class="lede">
+              LangAnim reads your graph and casts every node as an animated character. Run it and watch the
+              harness trace every thought, tool call, branch, parallel hand-off and loop-back in real time —
+              <strong>then let auto-explore perform the whole workflow, end to end.</strong>
+            </p>
+            <ul class="hero-points">
+              <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> Import, wrap, done — zero config, no diagrams to maintain</li>
+              <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> Animation is driven by real execution, not a mock-up</li>
+              <li><span class="pt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> 100% Python — the browser only renders what the SDK sends</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#playground">
+                Open the playground
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#quickstart">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+                Quickstart
+              </a>
+            </div>
+            <button class="install" type="button" data-copy="pip install langanim" aria-label="Copy pip install langanim">
+              <span class="install-prompt">$</span>
+              <code>pip install langanim</code>
+              <span class="install-hint">Python 3.10+ · MIT</span>
+              <span class="install-copy">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="window hero-window reveal" id="hero-window">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="window-file">
+              <span class="file-glyph">py</span>
+              <span class="window-name">research_crew.py</span>
+              <span class="window-sep">/</span>
+              <span class="window-mode" id="hero-mode">auto-exploring</span>
+            </div>
+            <div class="window-meta" id="hero-meta">mapping graph…</div>
+            <div class="window-actions">
+              <button class="icon-btn" id="hero-pause" type="button" aria-label="Pause auto-explore" title="Pause / resume">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 5v14"/><path d="M16 5v14"/></svg>
+              </button>
+              <button class="icon-btn" id="hero-replay" type="button" aria-label="Replay auto-explore tour" title="Replay the full tour">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="hero-stage" class="hero-stage" aria-label="Live auto-exploring Research Crew graph"></div>
+          <div class="window-foot">
+            <div class="foot-cell"><span class="foot-k">SDK</span><code>langanim(research_crew, auto_explore=True)</code></div>
+            <div class="foot-cell foot-cell--right"><span class="foot-k">Streaming</span><span>real LangGraph graph · SSE from Python</span></div>
+          </div>
+        </div>
+
+        <div class="hero-proof reveal">
+          <div class="proof">
+            <span class="proof-num">0</span>
+            <span class="proof-label">config lines — wrap the graph you already have</span>
+          </div>
+          <div class="proof">
+            <span class="proof-num">100<span class="proof-unit">%</span></span>
+            <span class="proof-label">of nodes and edges covered by auto-explore</span>
+          </div>
+          <div class="proof">
+            <span class="proof-num">4</span>
+            <span class="proof-label">real workflows running live in the playground</span>
+          </div>
+          <div class="proof">
+            <span class="proof-num">1<span class="proof-unit"> pip</span></span>
+            <span class="proof-label">install — no Node, no bundler, no API keys</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Auto graph mapping</span><i>✦</i><span>Character personas</span><i>✦</i><span>Conditional branches</span><i>✦</i><span>Parallel fan-out</span><i>✦</i><span>Loop-back detection</span><i>✦</i><span>Harness traces</span><i>✦</i><span>Tool beats</span><i>✦</i><span>SSE streaming</span><i>✦</i><span>Full auto-explore</span><i>✦</i><span>Zero config</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>Auto graph mapping</span><i>✦</i><span>Character personas</span><i>✦</i><span>Conditional branches</span><i>✦</i><span>Parallel fan-out</span><i>✦</i><span>Loop-back detection</span><i>✦</i><span>Harness traces</span><i>✦</i><span>Tool beats</span><i>✦</i><span>SSE streaming</span><i>✦</i><span>Full auto-explore</span><i>✦</i><span>Zero config</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= FEATURES -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Built for graphs that actually loop</p>
+          <h2 class="section-title">Your graph already has a story.<br /><span class="dim">LangAnim gives it a cast.</span></h2>
+          <p class="section-sub">
+            Most visualisers draw a static picture. LangAnim simulates the whole workflow — every agent, every
+            conditional branch, every parallel join, every loop-back — and can execute it for real.
+          </p>
+        </div>
+
+        <div class="bento">
+          <!-- A: auto-map -->
+          <article class="card card-span-7 card-map reveal">
+            <div class="card-copy">
+              <span class="card-tag"><i></i> 01 · Auto-mapping</span>
+              <h3 class="card-title">Auto-mapped, not hand-drawn.</h3>
+              <p class="card-text">
+                Point LangAnim at a compiled <code>StateGraph</code> — or an uncompiled builder. It introspects
+                nodes, conditional edges and their branch labels, detects loop-backs with a DFS, layers the DAG,
+                reduces edge crossings, routes every curve, and infers a persona for each node.
+              </p>
+              <ul class="ticks">
+                <li>Nodes, edges, branches, fan-outs &amp; joins read straight from <code>graph.get_graph()</code></li>
+                <li>Loops detected and routed as graceful arcs below the crew</li>
+                <li>Persona roles, colours and icons inferred from node names — override any of them</li>
+              </ul>
+            </div>
+            <div class="map-figure" aria-hidden="true">
+              <svg viewBox="0 0 600 186" role="presentation">
+                <defs>
+                  <radialGradient id="mg1" cx="34%" cy="26%" r="82%"><stop offset="0%" stop-color="#ffd9a0"/><stop offset="52%" stop-color="#FFB454"/><stop offset="100%" stop-color="#c9862f"/></radialGradient>
+                  <radialGradient id="mg2" cx="34%" cy="26%" r="82%"><stop offset="0%" stop-color="#b4e6ff"/><stop offset="52%" stop-color="#5CC8FF"/><stop offset="100%" stop-color="#3b9bd6"/></radialGradient>
+                  <radialGradient id="mg3" cx="34%" cy="26%" r="82%"><stop offset="0%" stop-color="#ffc2a6"/><stop offset="52%" stop-color="#FF8A5B"/><stop offset="100%" stop-color="#d1623a"/></radialGradient>
+                  <radialGradient id="mg4" cx="34%" cy="26%" r="82%"><stop offset="0%" stop-color="#a8f2e2"/><stop offset="52%" stop-color="#45E0C1"/><stop offset="100%" stop-color="#22a891"/></radialGradient>
+                </defs>
+                <!-- edges -->
+                <g fill="none" stroke-width="2" stroke-linecap="round">
+                  <path d="M 42 70 L 86 70" stroke="rgba(244,239,228,.18)"/>
+                  <path d="M 138 70 C 154 70 170 70 182 70" stroke="rgba(244,239,228,.18)"/>
+                  <path d="M 262 70 C 278 70 294 70 306 70" stroke="rgba(244,239,228,.18)"/>
+                  <path d="M 386 70 C 402 70 418 70 430 70" stroke="rgba(244,239,228,.18)"/>
+                  <path d="M 510 70 L 552 70" stroke="#FFD166" stroke-opacity=".5" stroke-dasharray="3 6"/>
+                  <path d="M 484 98 C 484 150 360 150 360 98" stroke="#45E0C1" stroke-opacity=".7" stroke-width="2.2"/>
+                </g>
+                <!-- travelling packets -->
+                <g>
+                  <circle r="3.2" fill="#FFC857"><animateMotion dur="1.5s" repeatCount="indefinite" path="M 42 70 L 86 70"/><animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite"/></circle>
+                  <circle r="3.2" fill="#FFB454"><animateMotion dur="1.9s" repeatCount="indefinite" path="M 138 70 L 182 70"/><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" repeatCount="indefinite"/></circle>
+                  <circle r="3.2" fill="#5CC8FF"><animateMotion dur="1.9s" begin=".3s" repeatCount="indefinite" path="M 262 70 L 306 70"/><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin=".3s" repeatCount="indefinite"/></circle>
+                  <circle r="3.2" fill="#FF8A5B"><animateMotion dur="1.9s" begin=".6s" repeatCount="indefinite" path="M 386 70 L 430 70"/><animate attributeName="opacity" values="0;1;1;0" dur="1.9s" begin=".6s" repeatCount="indefinite"/></circle>
+                  <circle r="3.2" fill="#FFD166"><animateMotion dur="1.7s" begin=".4s" repeatCount="indefinite" path="M 510 70 L 552 70"/><animate attributeName="opacity" values="0;1;1;0" dur="1.7s" begin=".4s" repeatCount="indefinite"/></circle>
+                  <circle r="3.4" fill="#45E0C1"><animateMotion dur="2.2s" begin=".9s" repeatCount="indefinite" path="M 484 98 C 484 150 360 150 360 98"/><animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin=".9s" repeatCount="indefinite"/></circle>
+                </g>
+                <!-- pills -->
+                <g>
+                  <rect x="513" y="34" width="36" height="18" rx="9" fill="#0b1020" stroke="#FFD166" stroke-opacity=".55"/>
+                  <text x="531" y="46.6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#FFD166">ship</text>
+                  <rect x="400" y="128" width="44" height="18" rx="9" fill="#0b1020" stroke="#45E0C1" stroke-opacity=".6"/>
+                  <text x="422" y="140.6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="600" fill="#8ff0de">revise</text>
+                </g>
+                <!-- terminals -->
+                <g>
+                  <circle cx="28" cy="70" r="13" fill="#FFC857"/>
+                  <circle cx="28" cy="70" r="17.5" fill="none" stroke="#FFC857" stroke-opacity=".4" stroke-dasharray="3 4"/>
+                  <path d="M25.2 64.4 L34 70 L25.2 75.6 Z" fill="#0a0e17"/>
+                  <circle cx="572" cy="70" r="12" fill="#45E0C1"/>
+                  <circle cx="572" cy="70" r="16.5" fill="none" stroke="#45E0C1" stroke-opacity=".45" stroke-dasharray="3 4"/>
+                  <path d="M569 70.2 l2.4 2.4 l4.4 -4.8" fill="none" stroke="#0a0e17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <!-- agents -->
+                <g>
+                  <circle cx="112" cy="70" r="26" fill="url(#mg1)"/>
+                  <rect x="97" y="62" width="30" height="15" rx="7.5" fill="#0a0e19"/>
+                  <circle cx="105.5" cy="69.5" r="2.4" fill="#fff"/><circle cx="118.5" cy="69.5" r="2.4" fill="#fff"/>
+                  <path d="M112 44 v-7" stroke="#ffe1bb" stroke-width="2" stroke-linecap="round"/><circle cx="112" cy="35" r="3" fill="#ffe1bb"/>
+                  <text x="112" y="116" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-size="12.5" font-weight="650" fill="#f4efe4">Planner</text>
+                  <text x="112" y="129" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.4" font-weight="600" letter-spacing="1" fill="#FFB454">STRATEGIST</text>
+                </g>
+                <g>
+                  <circle cx="236" cy="70" r="26" fill="url(#mg2)"/>
+                  <rect x="221" y="62" width="30" height="15" rx="7.5" fill="#0a0e19"/>
+                  <circle cx="229.5" cy="69.5" r="2.4" fill="#fff"/><circle cx="242.5" cy="69.5" r="2.4" fill="#fff"/>
+                  <path d="M236 44 v-7" stroke="#d9f1ff" stroke-width="2" stroke-linecap="round"/><circle cx="236" cy="35" r="3" fill="#d9f1ff"/>
+                  <text x="236" y="116" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-size="12.5" font-weight="650" fill="#f4efe4">Researcher</text>
+                  <text x="236" y="129" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.4" font-weight="600" letter-spacing="1" fill="#5CC8FF">RESEARCHER</text>
+                </g>
+                <g>
+                  <circle cx="360" cy="70" r="26" fill="url(#mg3)"/>
+                  <rect x="345" y="62" width="30" height="15" rx="7.5" fill="#0a0e19"/>
+                  <circle cx="353.5" cy="69.5" r="2.4" fill="#fff"/><circle cx="366.5" cy="69.5" r="2.4" fill="#fff"/>
+                  <path d="M360 44 v-7" stroke="#ffd9c7" stroke-width="2" stroke-linecap="round"/><circle cx="360" cy="35" r="3" fill="#ffd9c7"/>
+                  <text x="360" y="116" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-size="12.5" font-weight="650" fill="#f4efe4">Writer</text>
+                  <text x="360" y="129" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.4" font-weight="600" letter-spacing="1" fill="#FF8A5B">WRITER</text>
+                </g>
+                <g>
+                  <circle cx="484" cy="70" r="26" fill="url(#mg4)"/>
+                  <rect x="469" y="62" width="30" height="15" rx="7.5" fill="#0a0e19"/>
+                  <circle cx="477.5" cy="69.5" r="2.4" fill="#fff"/><circle cx="490.5" cy="69.5" r="2.4" fill="#fff"/>
+                  <path d="M484 44 v-7" stroke="#c9fff5" stroke-width="2" stroke-linecap="round"/><circle cx="484" cy="35" r="3" fill="#c9fff5"/>
+                  <text x="484" y="116" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-size="12.5" font-weight="650" fill="#f4efe4">Editor</text>
+                  <text x="484" y="129" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.4" font-weight="600" letter-spacing="1" fill="#45E0C1">REVIEWER</text>
+                </g>
+                <text x="28" y="116" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-size="11" font-weight="600" fill="#f4efe4">Start</text>
+                <text x="572" y="116" text-anchor="middle" font-family="'Bricolage Grotesque', sans-serif" font-size="11" font-weight="600" fill="#f4efe4">Finish</text>
+                <text x="592" y="172" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.4" fill="#76809a">loop-back detected → routed below</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- B: auto-explore -->
+          <article class="card card-span-5 card-explore reveal">
+            <span class="card-tag card-tag--teal"><i></i> 02 · Auto-explore</span>
+            <h3 class="card-title">One call performs <span class="hl-teal">the whole workflow.</span></h3>
+            <p class="card-text">
+              A real run follows one path. Auto-explore deliberately covers all of them: every agent, every branch
+              and join edge, every loop-back replayed end to end, every finish line.
+            </p>
+            <ul class="coverage">
+              <li><span class="cov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every agent</b> enters, thinks and finishes</span><em>100%</em></li>
+              <li><span class="cov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every branch</b> &amp; conditional edge is traversed</span><em>all</em></li>
+              <li><span class="cov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every fan-out</b> and join edge is crossed</span><em>all</em></li>
+              <li><span class="cov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every loop-back</b> is replayed with a refinement pass</span><em>all</em></li>
+              <li><span class="cov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><span><b>Every END edge</b> lands with a celebration</span><em>all</em></li>
+            </ul>
+            <div class="snippet snippet--tight">
+              <div class="snippet-bar"><span>terminal</span><span class="dots"><i></i><i></i><i></i></span></div>
+              <pre><code><span class="tk-k">from</span> langanim <span class="tk-k">import</span> langanim
+
+stage = langanim(my_graph, auto_explore=<span class="tk-k">True</span>)
+stage.show()  <span class="tk-c"># loops the complete tour</span></code></pre>
+            </div>
+          </article>
+
+          <!-- C: harness -->
+          <article class="card card-span-5 card-trace reveal">
+            <span class="card-tag card-tag--violet"><i></i> 03 · Harness tracing</span>
+            <h3 class="card-title">Every beat comes from the real harness.</h3>
+            <p class="card-text">
+              A passive callback handler watches node steps, tools and models; a thin custom stream writer lets
+              agents narrate their own work. Nothing is mocked, nothing is blocked.
+            </p>
+            <div class="trace-demo" aria-hidden="true">
+              <div class="td-row"><span class="td-t">0.8s</span><span class="td-k tk-enter">enter</span><b>Planner</b><span class="td-x">Planning the approach</span></div>
+              <div class="td-row"><span class="td-t">1.9s</span><span class="td-k tk-edge">edge</span><span class="td-x"><b>Planner</b> <i>→</i> <b>Researcher</b></span></div>
+              <div class="td-row td-row--tool"><span class="td-t">3.2s</span><span class="td-k tk-tool">tool</span><span class="td-x"><b>Researcher</b> calls <code>web.search</code></span></div>
+              <div class="td-row td-row--loop"><span class="td-t">9.6s</span><span class="td-k tk-loop">loop</span><span class="td-x"><b>Editor</b> <i>→</i> <b>Writer</b> <code>revise</code></span></div>
+              <div class="td-row td-row--end"><span class="td-t">14.2s</span><span class="td-k tk-end">done</span><span class="td-x">Run complete · 5 agent steps · 6 handoffs</span></div>
+            </div>
+            <div class="snippet snippet--tight">
+              <div class="snippet-bar"><span>inside your node</span><span class="dots"><i></i><i></i><i></i></span></div>
+              <pre><code><span class="tk-k">from</span> langanim <span class="tk-k">import</span> activity
+
+activity(kind=<span class="tk-s">"tool"</span>, tool=<span class="tk-s">"web.search"</span>,
+         text=<span class="tk-s">"Searching the web"</span>)</code></pre>
+            </div>
+          </article>
+
+          <!-- D: real runs -->
+          <article class="card card-span-7 card-real reveal">
+            <div class="card-split">
+              <div>
+                <span class="card-tag"><i></i> 04 · Real execution</span>
+                <h3 class="card-title">Real runs. Real results.</h3>
+                <p class="card-text">
+                  <code>stage.invoke(input)</code> runs your actual LangGraph, animates every step at a watchable
+                  pace, and returns exactly the state <code>graph.invoke()</code> would. Or stream raw chunks with
+                  <code>stage.stream()</code>.
+                </p>
+                <div class="mini-code">
+                  <pre><code>result = stage.invoke({
+    <span class="tk-s">"request"</span>: <span class="tk-s">"How do urban otters shape city riverbanks?"</span>,
+})
+<span class="tk-c"># exactly what graph.invoke() returns — animated on the way</span></code></pre>
+                </div>
+              </div>
+              <div class="result-card" aria-hidden="true">
+                <div class="result-head">
+                  <span class="result-dot"></span>
+                  <span>run:end · payload</span>
+                  <span class="result-badge">returned to Python</span>
+                </div>
+                <pre class="result-json">{
+  <span class="rk">"request"</span>: <span class="rs">"How do urban otters…"</span>,
+  <span class="rk">"revision"</span>: <span class="rn">2</span>,
+  <span class="rk">"approved"</span>: <span class="rn">true</span>,
+  <span class="rk">"feedback"</span>: <span class="rs">"Approved — clear thesis…"</span>,
+  <span class="rk">"output"</span>: <span class="rs">"How do urban otters… (brief)"</span>
+}</pre>
+                <div class="result-foot"><span class="ok-dot"></span> <b>5 agent steps</b> · 6 handoffs · 1 loop-back</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- E: cast -->
+          <article class="card card-span-7 card-cast reveal">
+            <div class="cast-head">
+              <div>
+                <span class="card-tag"><i></i> 05 · Personas</span>
+                <h3 class="card-title">Every node gets a persona.</h3>
+                <p class="card-text">
+                  Roles, accents, icons and narration are inferred from node names — then rendered as SVG characters
+                  with visors, antennae, thought bubbles, tool orbits and a satisfied little check mark.
+                </p>
+              </div>
+              <span class="cast-count" id="cast-count">5 agents</span>
+            </div>
+            <div class="cast-grid" id="cast-grid" aria-label="Research Crew cast"></div>
+            <div class="cast-override">
+              <span class="cast-override-label">Make it yours</span>
+              <code>overrides={<span class="tk-k">"editor"</span>: {<span class="tk-k">"name"</span>: <span class="tk-s">"Ada"</span>, <span class="tk-k">"accent"</span>: <span class="tk-s">"#FF6B8B"</span>}}</code>
+            </div>
+          </article>
+
+          <!-- F: stack -->
+          <article class="card card-span-5 card-stack reveal">
+            <span class="card-tag card-tag--violet"><i></i> 06 · Drop-in</span>
+            <h3 class="card-title">Fits the stack you already use.</h3>
+            <p class="card-text">
+              Serve the built-in viewer straight from your app, or consume the same SSE stream in your own frontend.
+              Python computes the scene; the browser only paints it.
+            </p>
+            <div class="snippet snippet--tight">
+              <div class="snippet-bar"><span>app.py</span><span class="dots"><i></i><i></i><i></i></span></div>
+              <pre><code><span class="tk-k">from</span> langanim <span class="tk-k">import</span> langanim
+
+stage = langanim(my_graph, app=app, path=<span class="tk-s">"/langanim"</span>)
+
+<span class="tk-c"># or mount it yourself:</span>
+stage.attach(app, <span class="tk-s">"/agents/research"</span>)</code></pre>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Starlette</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">Any ASGI app</span>
+              <span class="chip">SSE</span>
+              <span class="chip">CLI</span>
+              <span class="chip">Jupyter-friendly</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= PLAYGROUND -->
+    <section class="section playground" id="playground">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="pulse-dot"></span> Live playground</p>
+            <h2 class="section-title">Pick a crew. Hit run.<br /><span class="dim">Watch it</span> <span class="grad-teal">think.</span></h2>
+          </div>
+          <p class="section-sub">
+            Four real <code>StateGraph</code> workflows compiled and executed by LangGraph right here — no API keys,
+            no network. Edit the brief, press <b>Run workflow</b> for a real traced run, or flip on
+            <b>Auto-explore</b> to tour every node, branch, join and loop-back on repeat.
+          </p>
+        </div>
+
+        <div class="tabs reveal" id="pg-tabs" role="tablist" aria-label="Playground workflows"></div>
+
+        <div class="pg-card reveal" id="pg-card">
+          <div class="pg-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="window-file">
+              <span class="file-glyph">py</span>
+              <span class="window-name" id="pg-file">workflow.py</span>
+            </div>
+            <span class="pg-kicker" id="pg-kicker">loading…</span>
+            <div class="window-meta" id="pg-meta">mapping graph…</div>
+          </div>
+          <div id="pg-stage" class="pg-stage" aria-label="Workflow animation stage"></div>
+        </div>
+
+        <div class="pg-grid">
+          <div class="panel pg-brief reveal">
+            <div class="panel-head">
+              <h3 id="pg-form-title">Brief the crew</h3>
+              <span class="panel-tag" id="pg-tagline"></span>
+            </div>
+            <p class="pg-desc" id="pg-desc"></p>
+            <div class="prompt-chips" id="pg-chips" aria-label="Example prompts"></div>
+            <label class="field-label" for="pg-input" id="pg-input-label">Input</label>
+            <textarea id="pg-input" class="pg-input" rows="3" spellcheck="false"></textarea>
+            <div class="pg-extras" id="pg-extras"></div>
+            <div class="pg-actions">
+              <button id="pg-run" class="btn btn-primary" type="button">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8V4z"/></svg>
+                Run workflow
+              </button>
+              <button id="pg-explore" class="btn btn-mint" type="button">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+                Explore once
+              </button>
+              <label class="switch" for="pg-auto" title="Cycle through all four workflows in auto-explore mode">
+                <input type="checkbox" id="pg-auto" />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+                <span class="switch-label">Auto-explore</span>
+              </label>
+            </div>
+            <div class="pg-actions pg-actions--sub">
+              <button id="pg-pause" class="btn btn-ghost btn-sm" type="button">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14"/><path d="M16 5v14"/></svg>
+                <span>Pause</span>
+              </button>
+              <button id="pg-stop" class="btn btn-ghost btn-sm" type="button">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+                <span>Stop</span>
+              </button>
+              <label class="speed">Speed
+                <select id="pg-speed" aria-label="Playback speed">
+                  <option value="0.5">0.5×</option>
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                  <option value="3">3×</option>
+                </select>
+              </label>
+            </div>
+            <p class="pg-note" id="pg-note">
+              <span class="pg-note-dot"></span>
+              Each run streams real harness events — node enters and exits, edge traversals, tool beats, branches and loop-backs.
+            </p>
+          </div>
+
+          <div class="panel pg-trace-panel reveal">
+            <div class="panel-head">
+              <h3>Live trace</h3>
+              <span class="panel-tag" id="pg-trace-count">0 events</span>
+            </div>
+            <div class="trace-detail" id="pg-trace-detail">
+              <div class="trace-detail-kicker">Selected step</div>
+              <div class="trace-detail-title" id="pg-trace-detail-title">Click a trace step</div>
+              <div class="trace-detail-body" id="pg-trace-detail-body">Action, agent, and status will appear here.</div>
+            </div>
+            <ol class="trace" id="pg-trace" aria-live="polite">
+              <li class="trace-empty">Press <b>Run workflow</b> to execute the graph in Python. Every node, tool call, branch and loop-back streams in here.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="panel pg-output-panel reveal">
+          <div class="panel-head">
+            <h3>Final output</h3>
+            <span class="panel-tag" id="pg-output-kind">waiting for a run</span>
+            <button class="copy-btn" id="pg-output-copy" type="button">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre class="pg-output" id="pg-output">Run a workflow and its final state — the exact value returned by the graph — appears here.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== QUICKSTART -->
+    <section class="section quickstart" id="quickstart">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Quickstart</p>
+          <h2 class="section-title">From graph to cast<br /><span class="dim">in one line.</span></h2>
+          <p class="section-sub">
+            No decorators, no topology files, no frontend build. Wrap the graph you already have and let LangAnim do
+            the mapping.
+          </p>
+        </div>
+        <div class="qs-grid">
+          <ol class="steps reveal">
+            <li class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Install</h3>
+                <p>One small package on top of Starlette and uvicorn. LangGraph is the only extra you probably already have.</p>
+                <button class="mini-install" type="button" data-copy="pip install langanim"><span>$</span> pip install langanim <em>Copy</em></button>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Wrap your compiled graph</h3>
+                <p>LangAnim introspects nodes, edges, branches and loops, assigns personas, lays out the scene and starts a worker. Pass <code>overrides</code> if you want to rename someone.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Run it, stream it, or show it</h3>
+                <p><code>stage.invoke()</code> runs the graph for real. <code>auto_explore=True</code> tours everything. <code>stage.show()</code> opens the viewer; <code>app=</code> mounts it into your own app.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="code-window reveal">
+            <div class="code-head">
+              <div class="code-tabs" id="code-tabs" role="tablist" aria-label="Code samples">
+                <button class="code-tab is-active" type="button" data-code="quickstart" role="tab" aria-selected="true">quickstart.py</button>
+                <button class="code-tab" type="button" data-code="app" role="tab" aria-selected="false">app.py</button>
+                <button class="code-tab" type="button" data-code="beats" role="tab" aria-selected="false">beats.py</button>
+                <button class="code-tab" type="button" data-code="cli" role="tab" aria-selected="false">CLI</button>
+              </div>
+              <button class="copy-btn" id="code-copy" type="button">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="code-file" id="code-file">quickstart.py</div>
+            <pre class="code-pre"><code id="code-view"></code></pre>
+            <p class="code-note" id="code-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= REFERENCE -->
+    <section class="section reference" id="reference">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow">SDK reference</p>
+            <h2 class="section-title">Small API.<br /><span class="dim">Deep visibility.</span></h2>
+          </div>
+          <p class="section-sub">
+            A handful of methods and one event stream. Everything the browser shows was computed and paced in Python.
+          </p>
+        </div>
+        <div class="ref-grid">
+          <article class="panel ref-card reveal">
+            <div class="panel-head"><h3>Stage API</h3><span class="panel-tag">langanim.stage</span></div>
+            <dl class="ref-list">
+              <div class="ref-row"><dt><code>langanim(graph, **options)</code></dt><dd>Wrap a compiled graph, builder or spec. Starts auto-explore when <code>auto_explore=True</code>; mounts into <code>app</code> when given.</dd></div>
+              <div class="ref-row"><dt><code>stage.invoke(input)</code></dt><dd>Run the real graph with full animation and return its final state.</dd></div>
+              <div class="ref-row"><dt><code>stage.stream(input)</code></dt><dd>Instrumented generator: yields raw LangGraph chunks while animating.</dd></div>
+              <div class="ref-row"><dt><code>stage.explore(loop=False)</code></dt><dd>Play a complete tour of every node and edge. <code>loop=True</code> repeats it.</dd></div>
+              <div class="ref-row"><dt><code>stage.show()</code></dt><dd>Open the built-in viewer in a standalone uvicorn server.</dd></div>
+              <div class="ref-row"><dt><code>stage.asgi() / stage.attach(app, path)</code></dt><dd>Return or mount the viewer + SSE + control routes in Starlette / FastAPI.</dd></div>
+              <div class="ref-row"><dt><code>stage.pause() · resume() · stop() · set_speed(x)</code></dt><dd>Live playback controls, honoured mid-run by the Python pacer.</dd></div>
+            </dl>
+          </article>
+
+          <article class="panel ref-card reveal">
+            <div class="panel-head"><h3>Options</h3><span class="panel-tag">langanim() arguments</span></div>
+            <dl class="ref-list">
+              <div class="ref-row"><dt><code>auto_explore=True</code></dt><dd>Start a looping, complete tour immediately. Pass <code>{"loop": False, "delay": 3}</code> to tune it.</dd></div>
+              <div class="ref-row"><dt><code>app=app, path="/langanim"</code></dt><dd>Mount the viewer, SSE bridge and control API into your ASGI app.</dd></div>
+              <div class="ref-row"><dt><code>overrides={"node": {...}}</code></dt><dd>Set <code>name</code>, <code>role</code>, <code>icon</code>, <code>accent</code>, <code>verb</code>, <code>activity</code>, <code>tool</code> or <code>description</code> per node.</dd></div>
+              <div class="ref-row"><dt><code>speed=1.0, timing={...}</code></dt><dd>Global playback speed and per-event holds in milliseconds.</dd></div>
+              <div class="ref-row"><dt><code>loop_delay=2.4</code></dt><dd>Seconds to rest between auto-explore cycles.</dd></div>
+              <div class="ref-row"><dt><code>trace_llms=True</code></dt><dd>Show model-thinking beats from LangChain chat model callbacks.</dd></div>
+              <div class="ref-row"><dt><code>edge_overrides=[{"from":…, "to":…, "label":…}]</code></dt><dd>Rename or relabel specific edges.</dd></div>
+            </dl>
+          </article>
+
+          <article class="panel ref-card ref-card--events reveal">
+            <div class="panel-head"><h3>Event stream</h3><span class="panel-tag">SSE · one JSON object per event</span></div>
+            <div class="event-grid">
+              <div class="ev"><code>run:start</code><span>Run or tour begins, carrying <code>runId</code> and <code>mode</code>.</span></div>
+              <div class="ev"><code>node:enter</code><span>An agent is visited; includes its current activity and narration.</span></div>
+              <div class="ev"><code>node:update</code><span>A thought, plan or tool beat inside the active node.</span></div>
+              <div class="ev"><code>node:exit</code><span>The node is finished and its check mark lights up.</span></div>
+              <div class="ev"><code>edge:traverse</code><span>A packet flies along an edge — forward, branch, join or loop-back.</span></div>
+              <div class="ev"><code>tool:start / tool:end</code><span>Tool calls traced via callbacks or <code>activity(...)</code>.</span></div>
+              <div class="ev"><code>run:end</code><span>Final sanitised output, stats and celebration on the finish line.</span></div>
+              <div class="ev"><code>run:error / run:cancel</code><span>Failures point at the agent that broke; stops resolve cleanly.</span></div>
+            </div>
+            <p class="ref-foot">Every event carries <code>runId</code>, <code>seq</code>, <code>ts</code> and <code>hold</code>; the SSE <code>sync</code> message replays the scene and runtime history to late joiners, so a refresh never loses the animation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-noise" aria-hidden="true"></div>
+          <p class="cta-eyebrow">pip install langanim</p>
+          <h2 class="cta-title">Your graph already has a story.<br /><em>Let it perform.</em></h2>
+          <p class="cta-text">
+            Wrap a LangGraph in one line and watch your agents plan, search, branch, loop and ship — in your notebook,
+            in your product, or on a big screen.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-dark btn-lg" href="#playground">
+              Open the playground
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <button class="cta-install" type="button" data-copy="pip install langanim">
+              <span>$</span> pip install langanim <em>Copy</em>
+            </button>
+          </div>
+          <div class="cta-meta">
+            <span>Python 3.10+</span><i></i><span>Starlette + uvicorn</span><i></i><span>Works with any compiled LangGraph</span><i></i><span>MIT licensed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================== FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="LangAnim home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="10" cy="16" r="5.2" fill="#FF8A5B"/>
+              <circle cx="22" cy="16" r="5.2" fill="#45E0C1"/>
+              <circle cx="10" cy="15" r="1.5" fill="#0a0e17"/>
+              <circle cx="22" cy="15" r="1.5" fill="#0a0e17"/>
+              <path d="M12.6 16h6.8" stroke="#FFD166" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1.6 2.4"/>
+            </svg>
+          </span>
+          <span class="brand-name">LangAnim</span>
+        </a>
+        <p>Turn any LangGraph into a stage of animated agents. Auto-mapped, harness-traced, fully explored.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#playground">Playground</a>
+          <a href="#features">Features</a>
+          <a href="#quickstart">Quickstart</a>
+          <a href="#reference">SDK reference</a>
+        </div>
+        <div class="footer-col">
+          <h4>Workflows</h4>
+          <a href="#playground" data-goto-workflow="research">Research Crew</a>
+          <a href="#playground" data-goto-workflow="support">Support Triage</a>
+          <a href="#playground" data-goto-workflow="review">Code Review</a>
+          <a href="#playground" data-goto-workflow="trip">Trip Studio</a>
+        </div>
+        <div class="footer-col">
+          <h4>Built with</h4>
+          <span>Python 3.12</span>
+          <span>LangGraph</span>
+          <span>Starlette + SSE</span>
+          <span>Vanilla SVG + ES modules</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 LangAnim · v0.1.0 · MIT License</span>
+      <span class="footer-made">Made with <span class="footer-heart">♥</span> for graphs that loop — no Node, no build step, just Python.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
